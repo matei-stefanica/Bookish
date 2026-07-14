@@ -8,10 +8,12 @@ class Penalties(Base):
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     name = Column(String)
     days_of_ban = Column(Integer)
+    reason = Column(String)
 
-    def __init__(self, name, days_of_ban):
+    def __init__(self, name, days_of_ban, reason):
         self.name = name
         self.days_of_ban = days_of_ban
+        self.reason = reason
 
     def __repr__(self):
         return "<id {}>".format(self.id)
@@ -20,5 +22,6 @@ class Penalties(Base):
         return {
             "id": self.id,
             "name": self.name,
-            "days_of_ban": self.days_of_ban
+            "days_of_ban": self.days_of_ban,
+            "reason": self.reason
         }
