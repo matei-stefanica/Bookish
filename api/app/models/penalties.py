@@ -1,0 +1,24 @@
+from sqlalchemy import Column, Integer, String
+
+from app.helpers.database import Base
+
+class Penalties(Base):
+    __tablename__ = "Penalty"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    name = Column(String)
+    days_of_ban = Column(Integer)
+
+    def __init__(self, name, days_of_ban):
+        self.name = name
+        self.days_of_ban = days_of_ban
+
+    def __repr__(self):
+        return "<id {}>".format(self.id)
+
+    def serialize(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "days_of_ban": self.days_of_ban
+        }

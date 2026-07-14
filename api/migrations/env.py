@@ -6,7 +6,17 @@ from typing import Any
 from app.helpers.database import Base
 from app.helpers.database_connection_string import get_database_connection_string
 
-from app.models.example import Example
+from app.models.book import Book
+from app.models.intellectual_property import IntellectualProperty
+from app.models.user import User
+from app.models.borrow_users_to_library import BorrowUsersToLibrary
+from app.models.borrow_library_to_user import Borrow_library_to_user
+from app.models.author import Author
+from app.models.penalties_to_users import PenaltiesToUsers
+from app.models.genre import Genre
+from app.models.penalties import Penalties
+
+
 
 def run_migrations_offline(context: Any, config: Any, target_metadata: Any):
     pass
