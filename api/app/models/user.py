@@ -3,7 +3,7 @@ from sqlalchemy import Column, Integer, String
 from app.helpers.database import Base
 
 class User(Base):
-    __tablename__ = "Test"
+    __tablename__ = "User"
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     name = Column(String)

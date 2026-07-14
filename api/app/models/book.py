@@ -10,14 +10,13 @@ class Book(Base):
     title = Column(String)
     no_copies = Column(Integer)
     author = Column(String)
-    genre = Column(Integer, ForeignKey("genre.id"))
-    genre = Column(String)
+    genre_id = Column(Integer, ForeignKey("Genre.id"))
 
-    def __init__(self, title, no_copies, author, genre):
+    def __init__(self, title, no_copies, author, genre_id):
         self.title = title
         self.no_copies = no_copies
         self.author = author
-        self.genre = genre
+        self.genre_id = genre_id
 
     def __repr__(self):
         return "<isbn {}>".format(self.isbn)
@@ -28,5 +27,5 @@ class Book(Base):
             "title": self.title,
             "no_copies": self.no_copies,
             "author": self.author, 
-            "genre": self.genre
+            "genre_id": self.genre_id
         }

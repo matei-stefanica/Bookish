@@ -1,10 +1,17 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session as SessionType
+from sqlalchemy import text
 
 from app.dependencies import get_db
 from app.schemas.example import ExampleCreate
 from app.models.example import Example
  
+from app.models.book import Book
+from app.schemas.book import BookCreate
+
+from app.models.genre import Genre
+from app.schemas.genre import GenreCreate
+
 router = APIRouter(tags=["health"])
 
 @router.get("/health")
@@ -18,3 +25,24 @@ def create_example(example: ExampleCreate, db: SessionType = Depends(get_db)):
     db.commit()
     db.refresh(db_example)
     return db_example
+
+@router.post("/genre", response_model=GenreCreate)
+def create_genre(genre: GenreCreate, db: SessionType = Depends(get_db)):
+    db_genre = Genre(name=genre.name, min_age=genre.min_age)
+    db.add(db_genre)
+    db.commit()
+    db.refresh(db_genre)
+    return db_genre
+
+@router.post("/book", response_model=BookCreate)
+def create_book(book: BookCreate, db: SessionType = Depends(get_db)):
+    db_book = Book(title=book.title, no_copies=book.no_copies, author=book.author, genre_id=book.genre_id)
+    db.add(db_book)
+    db.commit()
+    db.refresh(db_book)
+    return db_book
+
+@router.get("/book")
+def get_books(db: SessionType = Depends(get_db)):
+    result = db.query(Book).all()
+    return result

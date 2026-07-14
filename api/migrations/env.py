@@ -15,6 +15,7 @@ from app.models.author import Author
 from app.models.penalties_to_users import PenaltiesToUsers
 from app.models.genre import Genre
 from app.models.penalties import Penalties
+from app.models.example import Example
 
 
 

@@ -1,8 +1,8 @@
-"""first class try again again
+"""added more verbose names
 
-Revision ID: 5ad7d0839104
-Revises: 6070f4f4fd41
-Create Date: 2026-07-13 13:32:39.793370
+Revision ID: acb33bdf3b73
+Revises: 401ef1cfc624
+Create Date: 2026-07-14 08:29:57.136552
 
 """
 from typing import Sequence, Union
@@ -12,8 +12,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '5ad7d0839104'
-down_revision: Union[str, None] = '6070f4f4fd41'
+revision: str = 'acb33bdf3b73'
+down_revision: Union[str, None] = '401ef1cfc624'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

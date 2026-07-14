@@ -8,14 +8,14 @@ class Borrow_library_to_user(Base):
     __tablename__ = "Borrow_library_to_user"
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    book = Column(String)
-    user = Column(Integer)
+    book_id = Column(Integer, ForeignKey("Book.isbn"))
+    user_id = Column(Integer, ForeignKey("User.id"))
     start_date = Column(Date)
     due_date = Column(Date)
 
-    def __init__(self, book, user, start_date, due_date):
-        self.book = book
-        self.user = user
+    def __init__(self, book_id, user_id, start_date, due_date):
+        self.book_id = book_id
+        self.user_id = user_id
         self.start_date = start_date
         self.due_date = due_date
 
@@ -24,8 +24,8 @@ class Borrow_library_to_user(Base):
 
     def serialize(self):
         return {
-            "book": self.book,
-            "user": self.user,
+            "book_id": self.book_id,
+            "user_id": self.user_id,
             "start_date": self.start_date,
             "due_date": self.due_date
         }

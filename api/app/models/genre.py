@@ -9,8 +9,7 @@ class Genre(Base):
     name = Column(String)
     min_age = Column(Integer)
 
-    def __init__(self, id, name, min_age):
-        self.id = id
+    def __init__(self, name, min_age):
         self.name = name
         self.min_age = min_age
 
