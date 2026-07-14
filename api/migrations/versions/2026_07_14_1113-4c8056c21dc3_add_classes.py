@@ -1,8 +1,8 @@
-"""<message>
+"""add classes
 
-Revision ID: af997cfb64a5
+Revision ID: 4c8056c21dc3
 Revises: 
-Create Date: 2026-07-14 08:13:24.165597
+Create Date: 2026-07-14 11:13:40.922494
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = 'af997cfb64a5'
+revision: str = '4c8056c21dc3'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -28,18 +28,19 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_Author_id'), 'Author', ['id'], unique=False)
     op.create_table('Book',
-    sa.Column('isbn', sa.Integer(), autoincrement=True, nullable=False),
+    sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
+    sa.Column('isbn', sa.Integer(), nullable=True),
     sa.Column('title', sa.String(), nullable=True),
-    sa.Column('no_copies', sa.Integer(), nullable=True),
+    sa.Column('number_of_copies', sa.Integer(), nullable=True),
     sa.Column('author', sa.String(), nullable=True),
-    sa.Column('genre', sa.Integer(), nullable=True),
-    sa.PrimaryKeyConstraint('isbn')
+    sa.Column('genre_id', sa.Integer(), nullable=True),
+    sa.PrimaryKeyConstraint('id')
     )
-    op.create_index(op.f('ix_Book_isbn'), 'Book', ['isbn'], unique=False)
+    op.create_index(op.f('ix_Book_id'), 'Book', ['id'], unique=False)
     op.create_table('Borrow_Users_To_Library',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
-    sa.Column('book', sa.Integer(), nullable=True),
-    sa.Column('user', sa.Integer(), nullable=True),
+    sa.Column('book_id', sa.Integer(), nullable=True),
+    sa.Column('user_id', sa.Integer(), nullable=True),
     sa.Column('start_date', sa.Date(), nullable=True),
     sa.Column('due_date', sa.Date(), nullable=True),
     sa.PrimaryKeyConstraint('id')
@@ -47,8 +48,8 @@ def upgrade() -> None:
     op.create_index(op.f('ix_Borrow_Users_To_Library_id'), 'Borrow_Users_To_Library', ['id'], unique=False)
     op.create_table('Borrow_library_to_user',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
-    sa.Column('book', sa.Integer(), nullable=True),
-    sa.Column('user', sa.Integer(), nullable=True),
+    sa.Column('book_id', sa.Integer(), nullable=True),
+    sa.Column('user_id', sa.Integer(), nullable=True),
     sa.Column('start_date', sa.Date(), nullable=True),
     sa.Column('due_date', sa.Date(), nullable=True),
     sa.PrimaryKeyConstraint('id')
@@ -63,15 +64,15 @@ def upgrade() -> None:
     op.create_index(op.f('ix_Genre_id'), 'Genre', ['id'], unique=False)
     op.create_table('Intellectual_property',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
-    sa.Column('book', sa.Integer(), nullable=True),
-    sa.Column('author', sa.Integer(), nullable=True),
+    sa.Column('book_id', sa.Integer(), nullable=True),
+    sa.Column('author_id', sa.Integer(), nullable=True),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_Intellectual_property_id'), 'Intellectual_property', ['id'], unique=False)
     op.create_table('Penalties_To_Users',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
-    sa.Column('borrow', sa.Integer(), nullable=True),
-    sa.Column('penalty', sa.Integer(), nullable=True),
+    sa.Column('borrow_id', sa.Integer(), nullable=True),
+    sa.Column('penalty_id', sa.Integer(), nullable=True),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_Penalties_To_Users_id'), 'Penalties_To_Users', ['id'], unique=False)
@@ -79,6 +80,7 @@ def upgrade() -> None:
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
     sa.Column('name', sa.String(), nullable=True),
     sa.Column('days_of_ban', sa.Integer(), nullable=True),
+    sa.Column('reason', sa.String(), nullable=True),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_Penalty_id'), 'Penalty', ['id'], unique=False)
@@ -118,7 +120,7 @@ def downgrade() -> None:
     op.drop_table('Borrow_library_to_user')
     op.drop_index(op.f('ix_Borrow_Users_To_Library_id'), table_name='Borrow_Users_To_Library')
     op.drop_table('Borrow_Users_To_Library')
-    op.drop_index(op.f('ix_Book_isbn'), table_name='Book')
+    op.drop_index(op.f('ix_Book_id'), table_name='Book')
     op.drop_table('Book')
     op.drop_index(op.f('ix_Author_id'), table_name='Author')
     op.drop_table('Author')

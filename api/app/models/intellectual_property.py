@@ -9,17 +9,17 @@ class IntellectualProperty(Base):
     __tablename__ = "Intellectual_property"
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    book_id = Column(Integer, ForeignKey("Book.isbn"))
+    book_id = Column(Integer, ForeignKey("Book.id"))
     author_id = Column(Integer, ForeignKey("Author.id"))
 
-    def __init__(self, book_id, author_id):
+    def __init__(self, book_id, author_id) -> None:
         self.book_id = book_id
         self.author_id = author_id
 
-    def __repr__(self):
+    def __repr__(self) -> String:
         return "<id {}>".format(self.id)
 
-    def serialize(self):
+    def serialize(self) -> dict:
         return {
             "id": self.id,
             "book_id": self.book_id,

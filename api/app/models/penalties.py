@@ -10,15 +10,15 @@ class Penalties(Base):
     days_of_ban = Column(Integer)
     reason = Column(String)
 
-    def __init__(self, name, days_of_ban, reason):
+    def __init__(self, name, days_of_ban, reason) -> None:
         self.name = name
         self.days_of_ban = days_of_ban
         self.reason = reason
 
-    def __repr__(self):
+    def __repr__(self) -> String:
         return "<id {}>".format(self.id)
 
-    def serialize(self):
+    def serialize(self) -> dict:
         return {
             "id": self.id,
             "name": self.name,

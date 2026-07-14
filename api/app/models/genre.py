@@ -9,14 +9,14 @@ class Genre(Base):
     name = Column(String)
     min_age = Column(Integer)
 
-    def __init__(self, name, min_age):
+    def __init__(self, name, min_age) -> None:
         self.name = name
         self.min_age = min_age
 
-    def __repr__(self):
+    def __repr__(self) -> String:
         return "<id {}>".format(self.id)
 
-    def serialize(self):
+    def serialize(self) -> dict:
         return {
             "id": self.id,
             "name": self.name,
