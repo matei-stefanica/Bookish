@@ -7,7 +7,7 @@ class BookCreate(BaseModel):
     author: str
     genre_id: int
 
-class BookUserForm(BaseModel):
+class BookPublicInfo(BaseModel):
     isbn: int
     title: str
     author: str

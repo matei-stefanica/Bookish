@@ -11,16 +11,10 @@ class PenaltiesToUsers(Base):
     borrow_id = Column(Integer, ForeignKey("Borrow_library_to_user.id"))
     penalty_id = Column(Integer, ForeignKey("Penalty.id"))
 
-    def __init__(self, borrow_id, penalty_id) -> None:
+    def __init__(self, borrow_id : int, penalty_id : int) -> None:
         self.borrow_id = borrow_id
         self.penalty_id = penalty_id
 
     def __repr__(self) -> String:
-        return "<id {}>".format(self.id)
+        return "<penalty to users {}>".format(self.id)
 
-    def serialize(self) -> dict:
-        return {
-            "id": self.id,
-            "borrow_id": self.borrow_id,
-            "penalty_id": self.penalty_id
-        }

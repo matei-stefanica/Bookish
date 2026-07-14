@@ -13,7 +13,7 @@ class Book(Base):
     author = Column(String)
     genre_id = Column(Integer, ForeignKey("Genre.id"))
 
-    def __init__(self, isbn, title, number_of_copies, author, genre_id) -> None:
+    def __init__(self, isbn : int, title : str, number_of_copies : int, author : str, genre_id : int) -> None:
         self.isbn = isbn
         self.title = title
         self.number_of_copies = number_of_copies
@@ -23,12 +23,3 @@ class Book(Base):
     def __repr__(self) -> String:
         return "<isbn {}>".format(self.isbn)
 
-    def serialize(self) -> dict:
-        return {
-            "id": self.id,
-            "isbn": self.isbn,
-            "title": self.title,
-            "number_of_copies": self.number_of_copies,
-            "author": self.author, 
-            "genre_id": self.genre_id
-        }

@@ -10,18 +10,10 @@ class User(Base):
     surname = Column(String)
     token = Column(String)
 
-    def __init__(self, name, surname, token) -> None:
+    def __init__(self, name : str, surname : str, token : str) -> None:
         self.name = name
         self.surname = surname
         self.token = token
 
     def __repr__(self) -> String:
-        return "<id {}>".format(self.id)
-
-    def serialize(self) -> dict:
-        return {
-            "id": self.id,
-            "name": self.name,
-            "surname": self.surname,
-            "token": self.token
-        }
+        return "<user {}>".format(self.id)

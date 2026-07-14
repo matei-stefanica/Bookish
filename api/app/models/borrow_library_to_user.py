@@ -13,19 +13,12 @@ class Borrow_library_to_user(Base):
     start_date = Column(Date)
     due_date = Column(Date)
 
-    def __init__(self, book_id, user_id, start_date, due_date) -> None:
+    def __init__(self, book_id : int, user_id : int, start_date : Date, due_date : Date) -> None:
         self.book_id = book_id
         self.user_id = user_id
         self.start_date = start_date
         self.due_date = due_date
 
     def __repr__(self) -> String:
-        return "<id {}>".format(self.id)
+        return "<borrow library to user: id {}>".format(self.id)
 
-    def serialize(self) -> dict:
-        return {
-            "book_id": self.book_id,
-            "user_id": self.user_id,
-            "start_date": self.start_date,
-            "due_date": self.due_date
-        }

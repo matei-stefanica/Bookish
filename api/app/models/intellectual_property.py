@@ -12,16 +12,10 @@ class IntellectualProperty(Base):
     book_id = Column(Integer, ForeignKey("Book.id"))
     author_id = Column(Integer, ForeignKey("Author.id"))
 
-    def __init__(self, book_id, author_id) -> None:
+    def __init__(self, book_id : int, author_id : int) -> None:
         self.book_id = book_id
         self.author_id = author_id
 
     def __repr__(self) -> String:
-        return "<id {}>".format(self.id)
+        return "<intellectual property {}>".format(self.id)
 
-    def serialize(self) -> dict:
-        return {
-            "id": self.id,
-            "book_id": self.book_id,
-            "author_id": self.author_id
-        }

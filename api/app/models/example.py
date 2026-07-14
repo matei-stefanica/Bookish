@@ -15,10 +15,3 @@ class Example(Base):
 
     def __repr__(self) -> String:
         return "<id {}>".format(self.id)
-
-    def serialize(self) -> dict:
-        return {
-            "id": self.id,
-            "example_field_1": self.example_field_1,
-            "example_field_2": self.example_field_2
-        }

@@ -9,16 +9,10 @@ class Genre(Base):
     name = Column(String)
     min_age = Column(Integer)
 
-    def __init__(self, name, min_age) -> None:
+    def __init__(self, name : str, min_age : int) -> None:
         self.name = name
         self.min_age = min_age
 
     def __repr__(self) -> String:
-        return "<id {}>".format(self.id)
+        return "<genre name {}>".format(self.name)
 
-    def serialize(self) -> dict:
-        return {
-            "id": self.id,
-            "name": self.name,
-            "min_age": self.min_age
-        }

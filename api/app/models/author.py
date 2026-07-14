@@ -9,16 +9,10 @@ class Author(Base):
     name = Column(String)
     surname = Column(String)
 
-    def __init__(self, name, surname) -> None:
+    def __init__(self, name : str, surname : str) -> None:
         self.name = name
         self.surname = surname
 
     def __repr__(self) -> String:
-        return "<id {}>".format(self.id)
+        return "<name {}>".format(self.name)
 
-    def serialize(self) -> dict:
-        return {
-            "id": self.id,
-            "name": self.name,
-            "surname": self.surname
-        }
