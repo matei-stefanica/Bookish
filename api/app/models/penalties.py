@@ -15,6 +15,6 @@ class Penalties(Base):
         self.days_of_ban = days_of_ban
         self.reason = reason
 
-    def __repr__(self) -> String:
+    def __repr__(self) -> str:
         return "<penalty {}>".format(self.id)
 

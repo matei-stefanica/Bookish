@@ -13,6 +13,6 @@ class Genre(Base):
         self.name = name
         self.min_age = min_age
 
-    def __repr__(self) -> String:
+    def __repr__(self) -> str:
         return "<genre name {}>".format(self.name)
 

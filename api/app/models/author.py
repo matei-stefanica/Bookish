@@ -13,6 +13,6 @@ class Author(Base):
         self.name = name
         self.surname = surname
 
-    def __repr__(self) -> String:
+    def __repr__(self) -> str:
         return "<name {}>".format(self.name)
 

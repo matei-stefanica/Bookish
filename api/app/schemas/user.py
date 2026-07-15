@@ -2,5 +2,5 @@ from pydantic import BaseModel
 
 class UserCreate(BaseModel):
     name: str
-    surname: int
+    surname: str
     token: str

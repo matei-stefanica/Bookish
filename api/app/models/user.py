@@ -15,5 +15,5 @@ class User(Base):
         self.surname = surname
         self.token = token
 
-    def __repr__(self) -> String:
+    def __repr__(self) -> str:
         return "<user {}>".format(self.id)
