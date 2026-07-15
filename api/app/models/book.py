@@ -20,6 +20,6 @@ class Book(Base):
         self.author = author
         self.genre_id = genre_id
 
-    def __repr__(self) -> String:
+    def __repr__(self) -> str:
         return "<isbn {}>".format(self.isbn)
 

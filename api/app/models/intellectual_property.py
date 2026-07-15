@@ -16,6 +16,6 @@ class IntellectualProperty(Base):
         self.book_id = book_id
         self.author_id = author_id
 
-    def __repr__(self) -> String:
+    def __repr__(self) -> str:
         return "<intellectual property {}>".format(self.id)
 

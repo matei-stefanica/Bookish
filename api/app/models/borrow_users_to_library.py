@@ -19,5 +19,5 @@ class BorrowUsersToLibrary(Base):
         self.start_date = start_date
         self.due_date = due_date
 
-    def __repr__(self) -> String:
+    def __repr__(self) -> str:
         return "<borrow users to library id {}>".format(self.id)

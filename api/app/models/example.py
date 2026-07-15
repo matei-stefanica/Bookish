@@ -13,5 +13,5 @@ class Example(Base):
         self.example_field_1 = example_field_1
         self.example_field_2 = example_field_2
 
-    def __repr__(self) -> String:
+    def __repr__(self) -> str:
         return "<id {}>".format(self.id)

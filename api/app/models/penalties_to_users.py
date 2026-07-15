@@ -15,6 +15,6 @@ class PenaltiesToUsers(Base):
         self.borrow_id = borrow_id
         self.penalty_id = penalty_id
 
-    def __repr__(self) -> String:
+    def __repr__(self) -> str:
         return "<penalty to users {}>".format(self.id)
 
